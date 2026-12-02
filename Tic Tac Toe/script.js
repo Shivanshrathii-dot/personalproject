@@ -31,6 +31,10 @@ boxes.forEach((box)=>{
 
 
                 checkWinner();
+                if(!msg.classList.contains("hide")){
+                        return;
+                }
+                checkdraw();
 
 
         });
@@ -84,18 +88,22 @@ resetBtn.addEventListener("click", resetbtn);
 
 
 
-// let drawmatch=(draw)=>{
-//         msg.innerText= ` Match draw `;
-//         msg.classList.remove("hide");
-//         disableboxes();
-// }
-
-// const draw=()=>{
-//         if(box.disabled=false){
-//                 drawmatch(false);
-//         }
-// }
-
+let showdraw=()=>{
+        msg.innerText= "MATCH DRAW ⋆";
+        msg.classList.remove("hide");
+        disableboxes();
+}
+const checkdraw=()=>{
+        let isdraw=true;
+        boxes.forEach((box)=>{
+                if(box.innerText===""){
+                        isdraw=false;
+                }
+        });
+        if(isdraw){
+                showdraw();
+        }
+}
 
 
 
